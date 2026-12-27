@@ -1,284 +1,97 @@
-
-<!DOCTYPE html>
-<html lang="pl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <title>Jeden mniej | Fotografie</title>
-  <style>
-    :root {
-      --bg: #161616;
-      --fg: #f0eee9;
-      --muted: #929292;
-      --gap: 10px;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--fg);
-      font-family: Arial, Helvetica, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    header {
-      max-width: 1600px;
-      margin: auto;
-      padding: 55px 40px 65px;
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    h1 {
-      font-size: clamp(30px, 4vw, 54px);
-      font-weight: 400;
-      letter-spacing: -0.055em;
-      margin: 0;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: .16em;
-      font-size: 10px;
-    }
-
-    main {
-      max-width: 1600px;
-      margin: auto;
-      padding: 0 40px;
-    }
-
-    .gallery {
-      columns: 3;
-      column-gap: var(--gap);
-    }
-
-    .photo {
-      display: block;
-      width: 100%;
-      margin: 0 0 var(--gap);
-      padding: 0;
-      border: 0;
-      background: #222;
-      cursor: zoom-in;
-      break-inside: avoid;
-      overflow: hidden;
-    }
-
-    .photo img {
-      display: block;
-      width: 100%;
-      height: auto;
-      transition: transform .4s ease, opacity .4s ease;
-    }
-
-    .photo:hover img {
-      transform: scale(1.015);
-      opacity: .85;
-    }
-
-    .empty {
-      color: var(--muted);
-      padding: 80px 0;
-      text-align: center;
-      font-size: 14px;
-    }
-
-    footer {
-      max-width: 1600px;
-      margin: 100px auto 0;
-      padding: 24px 40px 45px;
-      border-top: 1px solid #303030;
-      color: var(--muted);
-      font-size: 11px;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      background: rgba(8,8,8,.97);
-    }
-
-    .lightbox.active { display: flex; }
-
-    .lightbox img {
-      max-width: 88vw;
-      max-height: 88vh;
-      object-fit: contain;
-    }
-
-    .control {
-      position: absolute;
-      border: 0;
-      background: transparent;
-      color: white;
-      font-size: 28px;
-      padding: 15px;
-      cursor: pointer;
-    }
-
-    .close { top: 15px; right: 25px; }
-    .prev { left: 20px; }
-    .next { right: 20px; }
-
-    @media (max-width: 850px) {
-      .gallery { columns: 2; }
-      header { padding: 35px 20px 45px; }
-      main { padding: 0 20px; }
-      footer { padding: 25px 20px; }
-    }
-
-    @media (max-width: 500px) {
-      .gallery { columns: 1; }
-      .subtitle { font-size: 9px; }
-      .prev { left: 0; }
-      .next { right: 0; }
-    }
-    
-/* Autorska mozaika fotograficzna */
-
-.gallery {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: flex-start;
-}
-
-.photo {
-  --ratio: 1;
-  flex-grow: var(--ratio);
-  flex-shrink: 1;
-  flex-basis: calc(var(--ratio) * 240px);
-  min-width: 0;
-  margin: 0;
-}
-
-.photo img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-/* Zapobiega rozciąganiu ostatniego rzędu */
-.gallery::after {
-  content: "";
-  flex: 1000 1 0;
-}
-
-@media (max-width: 600px) {
-  .photo {
-    flex-basis: calc(var(--ratio) * 170px);
-  }
-}
-
-  </style>
-</head>
-<body>
-
-<header>
-  <h1>Jeden mniej</h1>
-  <span class="subtitle">Fotografie</span>
-</header>
-
+<!doctype html>
+<html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>jeden mniej</title>
+<style>
+@font-face{font-family:"Archivo Narrow";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/ArchivoNarrow-400.woff") format("woff")}
+@font-face{font-family:"Archivo Narrow";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/ArchivoNarrow-600.woff") format("woff")}
+@font-face{font-family:"Merriweather";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/Merriweather-400.woff") format("woff")}
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{color-scheme:dark;--paper:#f5f2e9;--display:"Archivo Narrow","Arial Narrow",Arial,sans-serif;--reading:"Merriweather",Georgia,serif;--pad:clamp(22px,5vw,86px)}
+body{margin:0;background:#151513;color:var(--paper);font:16px/1.5 Arial,Helvetica,sans-serif}
+a,button{color:inherit} a{text-decoration:none} button{cursor:pointer;font:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+#home{color-scheme:light;color:#20211f;background:#eeefed;isolation:isolate;position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,5vh,60px) var(--pad);gap:3rem}
+#cover,#film,.shade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#cover{z-index:-3} #film{z-index:-2} .shade{z-index:-1;background:linear-gradient(90deg,rgba(250,250,247,.66),rgba(250,250,247,.28) 25%,transparent 55%)}
+#home h1{margin:0;font:600 clamp(24px,2.2vw,32px)/1.12 var(--display);letter-spacing:-.02em}
+#menu{display:flex;flex-direction:column;align-items:flex-start}
+#menu a{font:400 clamp(21px,1.9vw,27px)/1.36 var(--display)}
+#menu a:hover,#menu a:focus-visible{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.12em}
+#motion{color:#20211f;background:#f7f8f3bf;border-color:#20211f55;position:absolute;right:var(--pad);bottom:3rem}
+.control{border:1px solid #fff6;border-radius:2rem;padding:.45rem 1rem;background:#171715d9;color:white;font-size:14px}
+#project{max-width:1700px;margin:auto;padding:2.5rem var(--pad) 5rem}
+#back:hover{text-decoration:underline} #title{font:400 clamp(24px,2.2vw,32px)/1.12 var(--display);letter-spacing:-.015em;margin:1.6em 0 1em}
+#gallery{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+figure{margin:0;min-width:0} #gallery figure{flex:var(--ratio,1) 1 calc(var(--ratio,1)*235px)}
+#gallery::after{content:"";flex:1000 1 0}
+#gallery.journal{display:grid;max-width:850px;gap:clamp(50px,9vw,120px);margin:auto} #gallery.journal::after{display:none}
+.photo{width:100%;padding:0;border:0;background:transparent;display:block;cursor:zoom-in}
+.photo img{width:100%;display:block;height:auto}
+figcaption,#detailText{white-space:pre-wrap;overflow-wrap:anywhere}
+figcaption{max-width:62ch;margin:.95em 0 0;font:400 clamp(16px,1.3vw,19px)/1.65 var(--reading)}
+dialog{background:#121210;color:var(--paper);border:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:16px}
+dialog[open]{display:flex;flex-flow:column;align-items:center;gap:1em}
+.viewer{flex:1;min-height:0;width:100%;overflow:auto;text-align:center} #large{max-width:100%;height:auto;max-height:calc(100svh - 100px);object-fit:contain}
+#detailText{max-width:60ch;margin:1.2em auto;text-align:left;font:400 clamp(16px,1.3vw,19px)/1.65 var(--reading)} .tools{display:flex;align-items:center;gap:1rem}
+@media(max-width:600px){#gallery:not(.journal){display:grid;grid-template-columns:1fr} #motion{bottom:auto;top:20px} #menu a{line-height:1.55}}
+</style>
 <main>
-  <div class="gallery" id="gallery"></div>
+<section id="home"><img id="cover" alt=""><video id="film" muted playsinline loop preload="none" hidden></video><div class="shade"></div>
+<h1>jeden mniej</h1><nav id="menu" aria-label="Projekty fotograficzne"></nav><button id="motion" class="control" hidden></button></section>
+<section id="project" hidden><a id="back" href="#">← projekty</a><h1 id="title" tabindex="-1"></h1><p id="empty">Zdjęcia pojawią się wkrótce.</p><div id="gallery"></div></section>
 </main>
-
-<footer>
-  <span>Jeden mniej</span>
-  <span>© 2026</span>
-</footer>
-
-<div class="lightbox" id="lightbox" role="dialog"
-     aria-label="Podgląd fotografii" aria-modal="true">
-  <button class="control close" aria-label="Zamknij">×</button>
-  <button class="control prev" aria-label="Poprzednie zdjęcie">‹</button>
-  <img id="largeImage" alt="">
-  <button class="control next" aria-label="Następne zdjęcie">›</button>
-</div>
-<script src="photos.js"></script>
-<script>
-  // Lista fotografii. Dodamy ją w następnym kroku.
-  
-  const gallery = document.getElementById("gallery");
-  const lightbox = document.getElementById("lightbox");
-  const largeImage = document.getElementById("largeImage");
-  let current = 0;
-
-  if (photos.length === 0) {
-    gallery.innerHTML =
-      '<p class="empty">Miejsce na fotografie.</p>';
+<dialog id="lightbox" aria-label="Powiększenie fotografii"><div class="viewer"><img id="large" alt=""><p id="detailText"></p></div><div class="tools"><button id="prev" class="control" aria-label="Poprzednie zdjęcie">←</button><button id="close" class="control" autofocus>Zamknij</button><button id="next" class="control" aria-label="Następne zdjęcie">→</button></div></dialog>
+<script src="photos.js"></script><script src="projekty.js"></script><script>
+const el = id => document.getElementById(id);
+const film = el('film'), box = el('lightbox'), gallery = el('gallery');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+let paused = reduce.matches, list = [], current = 0, lastProject = '';
+el('cover').src = portfolio.poster;
+function motionLabel(){el('motion').textContent = film.paused ? 'Odtwórz film' : 'Wstrzymaj film'}
+function playFilm(){film.play().catch(motionLabel)}
+film.addEventListener('loadeddata', () => {film.hidden = false; el('motion').hidden = false; motionLabel()});
+film.addEventListener('error', () => {film.hidden = true; el('motion').hidden = true});
+film.addEventListener('play', motionLabel); film.addEventListener('pause', motionLabel);
+el('motion').onclick = () => {paused = !film.paused; if(paused) film.pause(); else playFilm()};
+reduce.addEventListener('change', () => {paused = reduce.matches; if(paused) film.pause(); else if(!el('home').hidden && film.src) playFilm()});
+for(const p of portfolio.projects){
+  const a = document.createElement('a'); a.href = '#' + encodeURIComponent(p.id); a.textContent = p.title; el('menu').append(a);
+}
+function showPhoto(index){
+  current = (index + list.length) % list.length;
+  const item = list[current]; el('large').src = item.src; el('large').alt = item.alt || '';
+  el('detailText').textContent = item.caption || ''; el('detailText').hidden = !item.caption;
+  el('next').hidden = el('prev').hidden = list.length < 2;
+  if(!box.open) box.showModal();
+  box.querySelector('.viewer').scrollTop = 0;
+}
+el('close').onclick = () => box.close();
+el('prev').onclick = () => showPhoto(current-1); el('next').onclick = () => showPhoto(current+1);
+box.onkeydown = e => {if(e.key === 'ArrowLeft' || e.key === 'ArrowRight'){e.preventDefault(); showPhoto(current + (e.key === 'ArrowLeft' ? -1 : 1))}};
+function figure(item,index){
+  const f = document.createElement('figure'), b = document.createElement('button'), img = new Image();
+  img.onload = () => f.style.setProperty('--ratio', img.naturalWidth/img.naturalHeight);
+  img.loading = 'lazy'; img.alt = item.alt || ''; img.src = item.src;
+  b.className = 'photo'; b.setAttribute('aria-label','Powiększ zdjęcie '+(index+1)+(img.alt ? ' — '+img.alt : ''));
+  b.onclick = () => showPhoto(index); b.append(img); f.append(b);
+  if(item.caption){const c = document.createElement('figcaption'); c.textContent = item.caption; f.append(c)}
+  return f;
+}
+function route(){
+  const p = portfolio.projects.find(p => '#'+encodeURIComponent(p.id) === location.hash);
+  if(box.open) box.close();
+  el('home').hidden = !!p; el('project').hidden = !p;
+  document.title = p ? p.title + ' · jeden mniej' : 'jeden mniej';
+  if(p){
+    lastProject = p.id; film.pause();
+    const old = p.legacy && typeof photos !== 'undefined' && Array.isArray(photos) ? photos : [];
+    list = [...old,...p.photos]; el('title').textContent = p.title; el('empty').hidden = !!list.length;
+    gallery.classList.toggle('journal',!!p.journal); gallery.replaceChildren(...list.map(figure)); el('title').focus({preventScroll:true});
+  }else{
+    if(portfolio.video){if(!film.getAttribute('src')){film.preload='auto';film.src=portfolio.video} if(!paused) playFilm()}
+    if(lastProject) [...el('menu').children].find(a => a.hash === '#'+encodeURIComponent(lastProject))?.focus({preventScroll:true});
   }
-
-  photos.forEach((photo, index) => {
-    const button = document.createElement("button");
-    button.className = "photo";
-    button.setAttribute(
-      "aria-label", "Powiększ: " + photo.alt
-    );
-
-    const img = document.createElement("img");
-    img.src = photo.src;
-    img.alt = photo.alt;
-    img.loading = "lazy";
-    
-img.addEventListener("load", () => {
-  const ratio = img.naturalWidth / img.naturalHeight;
-  if (Number.isFinite(ratio) && ratio > 0) {
-    button.style.setProperty("--ratio", ratio);
-  }
-});
-
-
-    button.appendChild(img);
-    button.addEventListener("click", () => openPhoto(index));
-    gallery.appendChild(button);
-  });
-
-  function openPhoto(index) {
-    if (!photos.length) return;
-    current = (index + photos.length) % photos.length;
-    largeImage.src = photos[current].src;
-    largeImage.alt = photos[current].alt;
-    lightbox.classList.add("active");
-    document.body.style.overflow = "hidden";
-  }
-
-  function closePhoto() {
-    lightbox.classList.remove("active");
-    document.body.style.overflow = "";
-  }
-
-  document.querySelector(".close")
-    .addEventListener("click", closePhoto);
-  document.querySelector(".prev")
-    .addEventListener("click", () => openPhoto(current - 1));
-  document.querySelector(".next")
-    .addEventListener("click", () => openPhoto(current + 1));
-
-  lightbox.addEventListener("click", event => {
-    if (event.target === lightbox) closePhoto();
-  });
-
-  document.addEventListener("keydown", event => {
-    if (!lightbox.classList.contains("active")) return;
-    if (event.key === "Escape") closePhoto();
-    if (event.key === "ArrowLeft") openPhoto(current - 1);
-    if (event.key === "ArrowRight") openPhoto(current + 1);
-  });
-</script>
-
-</body>
-</html>
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route); route();
+</script></html>
