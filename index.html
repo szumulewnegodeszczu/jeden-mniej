@@ -21,6 +21,7 @@ a,button{color:inherit} a{text-decoration:none} button{cursor:pointer;font:inher
 .control{border:1px solid #fff6;border-radius:2rem;padding:.45rem 1rem;background:#171715d9;color:white;font-size:14px}
 #project{max-width:1700px;margin:auto;padding:2.5rem var(--pad) 5rem}
 #back:hover{text-decoration:underline} #title{font:400 clamp(24px,2.2vw,32px)/1.12 var(--display);letter-spacing:-.015em;margin:1.6em 0 1em}
+#description{max-width:62ch;margin:0 0 2em;font:400 clamp(16px,1.3vw,19px)/1.65 var(--reading);white-space:pre-line;overflow-wrap:anywhere}
 #gallery{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
 figure{margin:0;min-width:0} #gallery figure{flex:var(--ratio,1) 1 calc(var(--ratio,1)*235px)}
 #gallery::after{content:"";flex:1000 1 0}
@@ -38,7 +39,7 @@ dialog[open]{display:flex;flex-flow:column;align-items:center;gap:1em}
 <main>
 <section id="home"><img id="cover" alt=""><video id="film" muted playsinline loop preload="none" hidden></video><div class="shade"></div>
 <h1>jeden mniej</h1><nav id="menu" aria-label="Projekty fotograficzne"></nav><button id="motion" class="control" hidden></button></section>
-<section id="project" hidden><a id="back" href="#">← projekty</a><h1 id="title" tabindex="-1"></h1><p id="empty">Zdjęcia pojawią się wkrótce.</p><div id="gallery"></div></section>
+<section id="project" hidden><a id="back" href="#">← projekty</a><h1 id="title" tabindex="-1"></h1><p id="description" hidden></p><p id="empty">Zdjęcia pojawią się wkrótce.</p><div id="gallery"></div></section>
 </main>
 <dialog id="lightbox" aria-label="Powiększenie fotografii"><div class="viewer"><img id="large" alt=""><p id="detailText"></p></div><div class="tools"><button id="prev" class="control" aria-label="Poprzednie zdjęcie">←</button><button id="close" class="control" autofocus>Zamknij</button><button id="next" class="control" aria-label="Następne zdjęcie">→</button></div></dialog>
 <script src="photos.js"></script><script src="projekty.js"></script><script>
@@ -85,6 +86,9 @@ function route(){
   if(p){
     lastProject = p.id; film.pause();
     const old = p.legacy && typeof photos !== 'undefined' && Array.isArray(photos) ? photos : [];
+    const description = typeof p.description === 'string' ? p.description.trim() : '';
+    el('description').textContent = description;
+    el('description').hidden = !description;
     list = [...old,...p.photos]; el('title').textContent = p.title; el('empty').hidden = !!list.length;
     gallery.classList.toggle('journal',!!p.journal); gallery.replaceChildren(...list.map(figure)); el('title').focus({preventScroll:true});
   }else{
