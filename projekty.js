@@ -5,7 +5,7 @@ const portfolio = {
     { "id": "jeden-mniej", "title": "jeden mniej", "legacy": true, "photos": [] },
     { "id": "farma", "title": "farma", "photos": [] },
     { "id": "dziecinstwo", "title": "dzieciństwo", "photos": [] },
-    { "id": "schron", "title": "schron", "photos": [] },
+    { "id": "kokon", "title": "kokon", "photos": [] },
     { "id": "okno", "title": "okno", "photos": [] },
     { "id": "ptaki", "title": "ptaki", "photos": [] },
     { "id": "dziennik", "title": "dziennik", "journal": true, "photos": [] }
