@@ -9,7 +9,6 @@ const portfolio = {
       {"src": "kokon/Kokon10.webp", "alt": "Fotografia 10 z cyklu „kokon”"},
       {"src": "kokon/Kokon1.webp", "alt": "Fotografia 1 z cyklu „kokon”"},
       {"src": "kokon/Kokon2.webp", "alt": "Fotografia 2 z cyklu „kokon”"},
-      {"src": "kokon/Kokon3.webp", "alt": "Fotografia 3 z cyklu „kokon”"},
       {"src": "kokon/Kokon4.webp", "alt": "Fotografia 4 z cyklu „kokon”"},
       {"src": "kokon/Kokon5.webp", "alt": "Fotografia 5 z cyklu „kokon”"},
       {"src": "kokon/Kokon6.webp", "alt": "Fotografia 6 z cyklu „kokon”"},
