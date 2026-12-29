@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" id="themeColor" content="#C8CCCE">
 <title>jeden mniej</title>
 <style>
 @font-face{font-family:"Archivo Narrow";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/ArchivoNarrow-400.woff") format("woff")}
@@ -86,6 +87,7 @@ function route(){
   if(box.open) box.close();
   el('home').hidden = !!p; el('project').hidden = !p;
   document.title = p ? p.title + ' · jeden mniej' : 'jeden mniej';
+  el('themeColor').content = p ? '#151513' : '#C8CCCE';
   if(p){
     lastProject = p.id; film.pause();
     const old = p.legacy && typeof photos !== 'undefined' && Array.isArray(photos) ? photos : [];
