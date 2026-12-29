@@ -21,7 +21,7 @@ a,button{color:inherit} a{text-decoration:none} button{cursor:pointer;font:inher
 .control{border:1px solid #fff6;border-radius:2rem;padding:.45rem 1rem;background:#171715d9;color:white;font-size:14px}
 #project{max-width:1700px;margin:auto;padding:2.5rem var(--pad) 5rem}
 #back:hover{text-decoration:underline} #title{font:400 clamp(24px,2.2vw,32px)/1.12 var(--display);letter-spacing:-.015em;margin:1.6em 0 1em}
-#description{max-width:78ch;margin:0 0 2em;font:400 12px/1.65 var(--reading);white-space:pre-line;overflow-wrap:anywhere}
+#description{max-width:78ch;margin:0 0 2em;font:400 12px/1.78 var(--reading);letter-spacing:.012em;white-space:pre-line;overflow-wrap:anywhere}
 #gallery{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
 figure{margin:0;min-width:0} #gallery figure{flex:var(--ratio,1) 1 calc(var(--ratio,1)*235px)}
 #gallery::after{content:"";flex:1000 1 0}
@@ -78,6 +78,9 @@ function figure(item,index){
   if(item.caption){const c = document.createElement('figcaption'); c.textContent = item.caption; f.append(c)}
   return f;
 }
+function bindPolishOneLetterWords(text){
+  return text.replace(/(?<![\p{L}\p{M}\p{N}_])([aiouwz])[ \t]+(?=\S)/giu, '$1\u00a0');
+}
 function route(){
   const p = portfolio.projects.find(p => '#'+encodeURIComponent(p.id) === location.hash);
   if(box.open) box.close();
@@ -87,7 +90,7 @@ function route(){
     lastProject = p.id; film.pause();
     const old = p.legacy && typeof photos !== 'undefined' && Array.isArray(photos) ? photos : [];
     const description = typeof p.description === 'string' ? p.description.trim() : '';
-    el('description').textContent = description;
+    el('description').textContent = bindPolishOneLetterWords(description);
     el('description').hidden = !description;
     list = [...old,...p.photos]; el('title').textContent = p.title; el('empty').hidden = !!list.length;
     gallery.classList.toggle('journal',!!p.journal); gallery.replaceChildren(...list.map(figure)); el('title').focus({preventScroll:true});
