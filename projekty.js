@@ -1,6 +1,6 @@
 const portfolio = {
   "video": "intro.mp4",
-  "poster": "images/0388.jpg",
+  "poster": "intro-kadr.jpg",
   "projects": [
     { "id": "jeden-mniej", "title": "jeden mniej", "legacy": true, "photos": [] },
     { "id": "farma", "title": "farma", "photos": [] },
